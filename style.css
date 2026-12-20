@@ -1,0 +1,176 @@
+ .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .social-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.social-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--surface-bright, #fff);
+    color: var(--on-surface, #333);
+
+    border: 1px solid rgba(120, 120, 120, 0.2);
+    font-size: 20px;
+    text-decoration: none;
+
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                color 0.35s ease;
+    animation: socialAppear 0.7s ease both;
+}
+
+.social-icon:nth-child(2) { animation-delay: 0.1s; }
+.social-icon:nth-child(3) { animation-delay: 0.2s; }
+.social-icon:nth-child(4) { animation-delay: 0.3s; }
+
+.social-icon:hover {
+    transform: translateY(-6px) scale(1.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.instagram { color: #E1306C; }
+.facebook { color: #1877F2; }
+.tiktok { color: #111; }
+.whatsapp { color: #25D366; }
+
+@keyframes socialAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .social-icon {
+        animation: none;
+        transition: none;
+    }
+}
+
+
+ .no-scrollbar {
+    -ms-overflow-style: none;  /* Internet Explorer */
+    scrollbar-width: none;     /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;             /* Chrome, Edge, Safari */
+}
+
+
+.animate-click-hint {
+    animation: clickHint 1.8s ease-in-out infinite;
+}
+
+@keyframes clickHint {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(156, 39, 176, 0);
+    }
+
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 6px rgba(156, 39, 176, 0.15);
+    }
+}
+
+.animate-click-hint:hover {
+    animation-play-state: paused;
+    transform: scale(1.1);
+}
+ .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .social-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.social-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--surface-bright, #fff);
+    color: var(--on-surface, #333);
+
+    border: 1px solid rgba(120, 120, 120, 0.2);
+    font-size: 20px;
+    text-decoration: none;
+
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                color 0.35s ease;
+    animation: socialAppear 0.7s ease both;
+}
+
+.social-icon:nth-child(2) { animation-delay: 0.1s; }
+.social-icon:nth-child(3) { animation-delay: 0.2s; }
+.social-icon:nth-child(4) { animation-delay: 0.3s; }
+
+.social-icon:hover {
+    transform: translateY(-6px) scale(1.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.instagram { color: #E1306C; }
+.facebook { color: #1877F2; }
+.tiktok { color: #111; }
+.whatsapp { color: #25D366; }
+
+@keyframes socialAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .social-icon {
+        animation: none;
+        transition: none;
+    }
+}
+
+[hidden] { display: none !important; }
+
+#empty-state:not([hidden]) { display: flex; }
