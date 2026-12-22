@@ -30,7 +30,7 @@ const products = [
         image: "./images/decdzsz.png.png",
         model3D: "./models/jus_la_grotte.glb",
         price: "7,000 DT",
-        description: "Jus d'orange frais et naturel.",
+        description: "Jus de fruits frais et naturel.",
         nameKey: "p3_name",
         descriptionKey: "p3_desc"
     },
@@ -78,11 +78,12 @@ function ProductCard(product) {
                 data-product-id="${escapeHTML(product.id)}"
                 style="cursor: pointer;"
             >
-
-              <img
+<img
     src="${escapeHTML(product.image)}"
     alt="${escapeHTML(product.name)}"
-   class="block w-full h-44 object-cover object-center">
+    loading="lazy"
+    decoding="async"
+    class="block w-full h-44 object-cover object-center">
 
                 <button
                     type="button"
@@ -90,10 +91,7 @@ function ProductCard(product) {
                     data-product-id="${escapeHTML(product.id)}"
                     class="absolute top-3 left-3 bg-surface-bright text-on-surface px-2.5 py-1 rounded-full font-body text-label-sm border border-outline-variant animate-click-hint"
                 >
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">
-                        3d_rotation
-                    </span>
-
+                    
                     <span data-i18n="btn_3d">3D</span>
                 </button>
 
@@ -296,48 +294,38 @@ function filterProducts() {
     }
 
    
-// Correspondance entre les produits et leurs modèles 3D
-const productModels = {
-  "Café Crème La Grotte": "models/cafe-creme.glb",
-  "Thé Vert aux Pignons": "models/the-vert.glb",
-  "Iced Caramel Latte": "models/iced-latte.glb",
-  "Jus Orange & Grenade": "models/jus-orange.glb",
-  "Fondant Chocolat Noir": "models/fondant-chocolat.glb",
-  "Gâteau Chocolat Noisette": "models/gateau-noisette.glb",
-  "Club Sandwich La Grotte": "models/club-sandwich.glb"
-};
+
 
 // Ouverture de la popup 3D ou de l'expérience AR
 // Ouverture de la popup 3D ou de l'expérience AR
-function openPreview(title, mode, modelPath) {
+async function openPreview(title, mode, modelPath) {
 
-    // Vérifier si le produit possède un modèle 3D
     if (!modelPath) {
         alert("Modèle 3D indisponible pour ce produit.");
         return;
     }
 
-    // Mode AR
-    if (mode === "AR") {
-        window.location.href =
-            "visualiser_ar.html?produit=" +
-            encodeURIComponent(title);
-        return;
+    try {
+        // Charger Model Viewer à la première utilisation
+        await window.loadModelViewer();
+
+        const modal = document.getElementById("preview-modal");
+        const viewer = document.getElementById("product-viewer");
+        const modalTitle = document.getElementById("modal-title");
+        const status = document.getElementById("viewer-status");
+
+        modalTitle.textContent = title;
+        status.textContent = "Chargement du modèle 3D...";
+
+        viewer.src = modelPath;
+        modal.removeAttribute("hidden");
+
+    } catch (error) {
+        console.error("Erreur de chargement de Model Viewer :", error);
+        alert("Impossible de charger le visualiseur 3D.");
     }
-
-    // Mode 3D
-    const modal = document.getElementById("preview-modal");
-    const viewer = document.getElementById("product-viewer");
-    const modalTitle = document.getElementById("modal-title");
-    const status = document.getElementById("viewer-status");
-
-    modalTitle.textContent = title;
-    status.textContent = "Chargement du modèle 3D...";
-
-    viewer.src = modelPath;
-
-    modal.removeAttribute("hidden");
 }
+
 
 // Fermeture de la popup
 function closePreview() {
